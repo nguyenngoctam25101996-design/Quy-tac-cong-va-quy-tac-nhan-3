@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Học liệu tương tác - Quy tắc cộng và quy tắc nhân</title>
+
+<!-- MathJax -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#eef2ff,#f8fbff);
+    color:#222;
+}
+
+header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+header h1{
+    margin:0;
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:20px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.score-box{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#1e3a8a;
+    margin-bottom:30px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.1);
+}
+
+.question{
+    font-size:21px;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#dbeafe;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#bfdbfe;
+}
+
+.correct{
+    background:#22c55e !important;
+    color:white;
+}
+
+.wrong{
+    background:#ef4444 !important;
+    color:white;
+}
+
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.reset-box{
+    text-align:center;
+    margin-top:40px;
+}
+
+.reset-btn{
+    background:#f59e0b;
+    color:white;
+    border:none;
+    padding:16px 34px;
+    border-radius:14px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.reset-btn:hover{
+    background:#d97706;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+}
+
+ul{
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HỌC LIỆU TƯƠNG TÁC TOÁN 10</h1>
+    <p>Chủ đề: Quy tắc cộng và quy tắc nhân</p>
+</header>
+
+<div class="container">
+
+<div class="score-box">
+Điểm của bạn: <span id="score">0</span>/10
+</div>
+
+<!-- Câu 1 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 1.</b> Một cửa hàng có:
+
+<ul>
+<li>3 loại bánh ngọt khác nhau;</li>
+<li>5 loại nước uống khác nhau.</li>
+</ul>
+
+Một khách hàng chọn đúng <b>một món ăn hoặc một thức uống</b>.  
+
+Hỏi có bao nhiêu cách chọn?
+
+</div>
+
+<button class="option" onclick="check(this,true,1)">A. \(3+5=8\)</button>
+<button class="option" onclick="check(this,false,1)">B. \(3\cdot5=15\)</button>
+<button class="option" onclick="check(this,false,1)">C. \(3+5+1=9\)</button>
+<button class="option" onclick="check(this,false,1)">D. \(3-5=2\)</button>
+
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Câu 2 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 2.</b> Một học sinh có:
+
+<ul>
+<li>4 chiếc áo khác nhau;</li>
+<li>3 chiếc quần khác nhau.</li>
+</ul>
+
+Mỗi bộ trang phục gồm đúng <b>1 áo và 1 quần</b>.  
+
+Hỏi có bao nhiêu cách chọn trang phục?
+
+</div>
+
+<button class="option" onclick="check(this,false,2)">A. \(4+3=7\)</button>
+<button class="option" onclick="check(this,true,2)">B. \(4\cdot3=12\)</button>
+<button class="option" onclick="check(this,false,2)">C. \(4^3=64\)</button>
+<button class="option" onclick="check(this,false,2)">D. \(4-3=1\)</button>
+
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Câu 3 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 3.</b> Tung đồng thời 2 đồng xu cân đối và đồng chất.  
+
+Mỗi đồng xu có 2 khả năng xuất hiện:
+\[
+\text{Sấp (S)} \quad \text{hoặc} \quad \text{Ngửa (N)}
+\]
+
+Hỏi có tất cả bao nhiêu kết quả có thể xảy ra?
+
+</div>
+
+<button class="option" onclick="check(this,false,3)">A. \(2\)</button>
+<button class="option" onclick="check(this,true,3)">B. \(2\cdot2=4\)</button>
+<button class="option" onclick="check(this,false,3)">C. \(2+2=8\)</button>
+<button class="option" onclick="check(this,false,3)">D. \(6\)</button>
+
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Câu 4 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 4.</b> Một lớp học có:
+
+\[
+18 \text{ học sinh nam}
+\]
+và
+\[
+22 \text{ học sinh nữ}
+\]
+
+Giáo viên cần chọn ngẫu nhiên đúng 1 học sinh để phát biểu ý kiến.  
+
+Hỏi có bao nhiêu cách chọn?
+
+</div>
+
+<button class="option" onclick="check(this,false,4)">A. \(18\)</button>
+<button class="option" onclick="check(this,false,4)">B. \(22\)</button>
+<button class="option" onclick="check(this,true,4)">C. \(18+22=40\)</button>
+<button class="option" onclick="check(this,false,4)">D. \(18\cdot22=396\)</button>
+
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Câu 5 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 5.</b> Một mật khẩu gồm:
+
+<ul>
+<li>2 chữ số;</li>
+<li>3 chữ cái tiếng Anh.</li>
+</ul>
+
+Biết rằng:
+
+<ul>
+<li>Mỗi chữ số có 10 cách chọn;</li>
+<li>Mỗi chữ cái có 26 cách chọn.</li>
+</ul>
+
+Hỏi số mật khẩu khác nhau có thể tạo thành là:
+
+</div>
+
+<button class="option" onclick="check(this,false,5)">A. \(10+26\)</button>
+<button class="option" onclick="check(this,true,5)">B. \(10^2\cdot26^3\)</button>
+<button class="option" onclick="check(this,false,5)">C. \(10^2+26^3\)</button>
+<button class="option" onclick="check(this,false,5)">D. \(26^2\)</button>
+
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Câu 6 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 6.</b> Tung đồng thời 3 đồng xu cân đối và đồng chất.  
+
+Mỗi đồng xu có 2 khả năng xuất hiện:
+\[
+S \quad \text{hoặc} \quad N
+\]
+
+Hỏi số kết quả có thể xảy ra là:
+
+</div>
+
+<button class="option" onclick="check(this,false,6)">A. \(2+2+2=6\)</button>
+<button class="option" onclick="check(this,true,6)">B. \(2^3=8\)</button>
+<button class="option" onclick="check(this,false,6)">C. \(3^2=9\)</button>
+<button class="option" onclick="check(this,false,6)">D. \(12\)</button>
+
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Câu 7 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 7.</b> Một nhà hàng có:
+
+<ul>
+<li>4 món khai vị;</li>
+<li>6 món chính;</li>
+<li>3 món tráng miệng.</li>
+</ul>
+
+Một bữa ăn gồm:
+\[
+1 \text{ món khai vị},\ 
+1 \text{ món chính},\ 
+1 \text{ món tráng miệng}
+\]
+
+Hỏi có bao nhiêu cách chọn một bữa ăn?
+
+</div>
+
+<button class="option" onclick="check(this,false,7)">A. \(4+6+3=13\)</button>
+<button class="option" onclick="check(this,true,7)">B. \(4\cdot6\cdot3=72\)</button>
+<button class="option" onclick="check(this,false,7)">C. \(4\cdot6=24\)</button>
+<button class="option" onclick="check(this,false,7)">D. \(6^3=216\)</button>
+
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Câu 8 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 8.</b> Một học sinh có thể đi học bằng:
+
+<ul>
+<li>3 tuyến xe buýt khác nhau;</li>
+<li>2 tuyến đường đi xe đạp khác nhau.</li>
+</ul>
+
+Mỗi ngày học sinh chỉ chọn đúng 1 cách đi học.  
+
+Hỏi có bao nhiêu cách đi học?
+
+</div>
+
+<button class="option" onclick="check(this,true,8)">A. \(3+2=5\)</button>
+<button class="option" onclick="check(this,false,8)">B. \(3\cdot2=6\)</button>
+<button class="option" onclick="check(this,false,8)">C. \(3^2=9\)</button>
+<button class="option" onclick="check(this,false,8)">D. \(12\)</button>
+
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Câu 9 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 9.</b> Một biển số xe gồm:
+
+<ul>
+<li>2 chữ cái tiếng Anh;</li>
+<li>3 chữ số.</li>
+</ul>
+
+Biết rằng:
+
+<ul>
+<li>Mỗi chữ cái có 26 cách chọn;</li>
+<li>Mỗi chữ số có 10 cách chọn.</li>
+</ul>
+
+Hỏi có bao nhiêu biển số khác nhau có thể lập được?
+
+</div>
+
+<button class="option" onclick="check(this,false,9)">A. \(26^2+10^3\)</button>
+<button class="option" onclick="check(this,true,9)">B. \(26^2\cdot10^3\)</button>
+<button class="option" onclick="check(this,false,9)">C. \(26\cdot10\)</button>
+<button class="option" onclick="check(this,false,9)">D. \(10^5\)</button>
+
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Câu 10 -->
+<div class="card">
+<div class="question">
+
+<b>Câu 10.</b> Tung đồng thời:
+
+<ul>
+<li>1 con xúc xắc cân đối;</li>
+<li>1 đồng xu cân đối.</li>
+</ul>
+
+Biết rằng:
+
+<ul>
+<li>Xúc xắc có 6 khả năng xuất hiện;</li>
+<li>Đồng xu có 2 khả năng xuất hiện.</li>
+</ul>
+
+Hỏi số kết quả có thể xảy ra là:
+
+</div>
+
+<button class="option" onclick="check(this,false,10)">A. \(6+2=8\)</button>
+<button class="option" onclick="check(this,true,10)">B. \(6\cdot2=12\)</button>
+<button class="option" onclick="check(this,false,10)">C. \(6^2=36\)</button>
+<button class="option" onclick="check(this,false,10)">D. \(18\)</button>
+
+<div id="r10" class="result"></div>
+</div>
+
+<div class="reset-box">
+<button class="reset-btn" onclick="resetQuiz()">
+🔄 Làm lại bài
+</button>
+</div>
+
+<script>
+
+let score = 0;
+let answered = {};
+
+function check(button,correct,question){
+
+    if(answered[question]) return;
+
+    answered[question] = true;
+
+    let result = document.getElementById("r"+question);
+
+    if(correct){
+
+        button.classList.add("correct");
+        score += 1;
+        result.innerHTML = "✅ Chính xác!";
+
+    }else{
+
+        button.classList.add("wrong");
+        result.innerHTML = "❌ Chưa đúng!";
+    }
+
+    document.getElementById("score").innerText = score;
+}
+
+function resetQuiz(){
+
+    score = 0;
+    answered = {};
+
+    document.getElementById("score").innerText = 0;
+
+    let buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(btn=>{
+
+        btn.classList.remove("correct");
+        btn.classList.remove("wrong");
+
+    });
+
+    let results = document.querySelectorAll(".result");
+
+    results.forEach(r=>{
+
+        r.innerHTML = "";
+
+    });
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
